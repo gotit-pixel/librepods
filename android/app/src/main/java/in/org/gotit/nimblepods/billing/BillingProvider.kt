@@ -1,5 +1,5 @@
 /*
-    LibrePods - AirPods liberated from Apple’s ecosystem
+    LibrePods - AirPods liberated from Apple's ecosystem
     Copyright (C) 2025 LibrePods contributors
 
     This program is free software: you can redistribute it and/or modify
@@ -21,10 +21,16 @@ package `in`.org.gotit.nimblepods.billing
 import android.app.Activity
 import kotlinx.coroutines.flow.StateFlow
 
+enum class SubscriptionStatus {
+    ACTIVE, IN_GRACE_PERIOD, ON_HOLD, PENDING, EXPIRED, NONE, FOSS_FREE
+}
+
 interface BillingProvider {
     val isPremium: StateFlow<Boolean>
+    val subscriptionStatus: StateFlow<SubscriptionStatus>
     val price: StateFlow<String>
     fun purchase(activity: Activity)
     fun queryPurchases()
     fun restorePurchases()
+    fun manageSubscriptions(activity: Activity)
 }

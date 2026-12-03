@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">NimblePods</string>
     <string name="app_description" translatable="false">Use compatible earbuds with Android. NimblePods is not affiliated with Apple Inc.</string>
@@ -44,8 +45,8 @@
     <string name="island_connected_text">Connected</string>
     <string name="island_connected_remote_text">Connected to Linux</string>
     <string name="island_taking_over_text">Connected</string>
-    <string name="island_moved_to_remote_text">Moved to Linux</string>
-    <string name="island_moved_to_other_device_text">Moved to %1$s</string>
+    <string name="island_moved_to_remote_text">Moved to %1$s</string>
+    <string name="island_moved_to_other_device_text">Moved to other device</string>
     <string name="island_moved_to_other_device_reversed_text">Reconnect from notification</string>
     <string name="head_tracking">Head Tracking</string>
     <string name="head_gestures_details">Nod to answer calls, and shake your head to decline.</string>
@@ -65,7 +66,6 @@
     <string name="saved_logs">Saved Logs</string>
     <string name="no_logs_found">No saved logs found</string>
     <string name="takeover_header">Auto-Connect preferences</string>
-    <string name="takeover_airpods_state">Connect to your AirPods when its status is:</string>
     <string name="takeover_disconnected">Disconnected</string>
     <string name="takeover_disconnected_desc">AirPods are not connected to a device</string>
     <string name="takeover_idle">Idle</string>
@@ -131,7 +131,9 @@
     <string name="ambient_noise_reduction">Ambient Noise Reduction</string>
     <string name="conversation_boost">Conversation Boost</string>
     <string name="conversation_boost_description">Conversation Boost focuses your AirPods Pro on the person talking in front of you, making it easier to hear in a face-to-face conversation.</string>
-    <string name="hearing_aid_description">AirPods can use the results of a hearing test to make adjustments that improve the clarity of voices and sounds around you.\n\nHearing Aid is only intended for people with perceived mild to moderate hearing loss.</string>
+    <string name="hearing_aid_description">AirPods can use the results of a hearing test to make adjustments that improve the clarity of voices and sounds around you.
+
+Hearing Aid is only intended for people with perceived mild to moderate hearing loss.</string>
     <string name="media_assist">Media Assist</string>
     <string name="media_assist_description">AirPods Pro can use the results of a hearing test to make adjustments that improve the clarity of music, video, and calls.</string>
     <string name="adjust_media">Adjust Music and Video</string>
@@ -164,7 +166,6 @@
     <string name="reset_hook_offset_description">This will clear the current hook offset and require you to go through the setup process again. Are you sure you want to continue?</string>
     <string name="reset">Reset</string>
     <string name="hook_offset_reset_success">Hook offset has been reset. Redirecting to setup...</string>
-    <string name="hook_offset_reset_failure">Failed to reset hook offset</string>
     <string name="irk_set_success">IRK has been set successfully</string>
     <string name="encryption_key_set_success">Encryption key has been set successfully</string>
     <string name="irk_hex_value">IRK Hex Value</string>
@@ -270,7 +271,8 @@
     <string name="subject">Subject</string>
     <string name="describe_your_issue">Describe your issue</string>
     <string name="optimized_charging">Optimized Charge Limit</string>
-    <string name="optimized_charging_description">AirPods can learn from your daily usage and determine when to charge to an optmized limit and when to allow or full charge. This limit adapts to your daily usage and preserves your battery lifespan over time.\nThis setting may not affect unsupported AirPods, or AirPods on an older firmware version.</string>
+    <string name="optimized_charging_description">AirPods can learn from your daily usage and determine when to charge to an optmized limit and when to allow or full charge. This limit adapts to your daily usage and preserves your battery lifespan over time.
+This setting may not affect unsupported AirPods, or AirPods on an older firmware version.</string>
     <string name="enable_app_in_xposed_or_update_device">Update your device or enable NimblePods in Xposed and reopen the app to proceed.</string>
     <string name="play_foss_premium_banner">Your app was updated to the Google Play version; advanced features will be disabled in %1$d days. Update from your original source to stay on the FOSS version, wait for this period to end to purchase the upgrade directly, or tap here to request a promo code if you are already a supporter.</string>
     <string name="custom">Custom</string>
@@ -278,7 +280,8 @@
     <string name="appearance">Appearance</string>
     <string name="use_material3e">Use Material 3 Expressive</string>
     <string name="material3e">Material 3 Expressive</string>
-    <string name="update_m3e_description">NimblePods now has a refreshed Material 3 Expressive look with adaptive colors and updated typography.\nYou can switch to the classic look from the app\'s settings.</string>
+    <string name="update_m3e_description">NimblePods now has a refreshed Material 3 Expressive look with adaptive colors and updated typography.
+You can switch to the classic look from the app\'s settings.</string>
     <string name="update_equalizer_description">Available only on the latest AirPods Beta firmware. An Apple device running OS version 27 is required to install the beta firmware.</string>
     <string name="what_s_new">What\'s New</string>
     <string name="reconnecting">Reconnecting</string>
@@ -289,11 +292,33 @@
     <string name="compatibility_check_bypassed">Compatibility check bypassed. Are you sure your device is compatible?</string>
     <string name="not_compatible_update">Your device is not currently compatible. Please update your device to continue.</string>
     <string name="not_compatitble_description">Due to a limitation in Android, a newer version of Android is required to use NimblePods.
-        \n• Google Pixel devices need Android 16 March update or later with the latest Google Play system update
-        \n• OnePlus and Oppo devices need Android 16
-        \n• All other devices need Android 17 (OneUI 9, MagicOS 11, Nothing OS 5.0, etc.)
+        
+• Google Pixel devices need Android 16 March update or later with the latest Google Play system update
+        
+• OnePlus and Oppo devices need Android 16
+        
+• All other devices need Android 17 (OneUI 9, MagicOS 11, Nothing OS 5.0, etc.)
     </string>
     <string name="eq_low">Low</string>
     <string name="eq_mid">Mid</string>
     <string name="eq_high">High</string>
+
+    <!-- NEW: Subscription billing strings -->
+    <string name="active_subscription">Active Subscription</string>
+    <string name="grace_period_subscription">Subscription in Grace Period</string>
+    <string name="grace_period_features_description">Your subscription is in a grace period. Premium features remain available while payment is being retried.</string>
+    <string name="on_hold_subscription">Subscription On Hold</string>
+    <string name="manage_subscription">Manage Subscription</string>
+    <string name="billing_loading_price">Loading price…</string>
+    <string name="billing_manage_unavailable">Google Play subscription settings could not be opened.</string>
+    <string name="subscription_price_monthly">%1$s/month. Renews monthly until cancelled.</string>
+    <string name="subscription_price_trial">1 month free, then %1$s/month. Renews monthly until cancelled.</string>
+    <string name="subscription_active_description">Your subscription is active and premium features are available.</string>
+    <string name="subscription_pending">Purchase pending</string>
+    <string name="subscription_pending_description">Google Play is processing your purchase. Premium access will begin after payment completes.</string>
+    <string name="subscription_expired">Subscription expired</string>
+    <string name="subscription_expired_description">Your previous subscription is no longer active. Subscribe again to restore premium features.</string>
+    <string name="subscription_foss_free">All features are free in this build</string>
+    <string name="subscription_foss_free_description">The FOSS version has no subscription or payment gate.</string>
+    <string name="on_hold_description">Google Play reports this subscription as suspended. Open subscription settings to review or resume it.</string>
 </resources>

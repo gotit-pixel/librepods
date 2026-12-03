@@ -1,5 +1,5 @@
 /*
-    LibrePods - AirPods liberated from Apple’s ecosystem
+    LibrePods - AirPods liberated from Apple's ecosystem
     Copyright (C) 2025 LibrePods contributors
 
     This program is free software: you can redistribute it and/or modify
@@ -24,14 +24,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import `in`.org.gotit.nimblepods.R
 
-/** The FOSS build makes all app features available without a payment gate. */
+/** All features are unlocked in the free FOSS flavor. */
 class FOSSBillingProvider(context: Context) : BillingProvider {
     override val isPremium: StateFlow<Boolean> = MutableStateFlow(true)
+    override val subscriptionStatus: StateFlow<SubscriptionStatus> =
+        MutableStateFlow(SubscriptionStatus.FOSS_FREE)
     override val price: StateFlow<String> = MutableStateFlow(context.getString(R.string.foss_price_free))
 
     override fun purchase(activity: Activity) = Unit
-
     override fun queryPurchases() = Unit
-
     override fun restorePurchases() = Unit
+    override fun manageSubscriptions(activity: Activity) = Unit
 }
