@@ -74,7 +74,6 @@ class PlayBillingProvider(context: Context) : BillingProvider, PurchasesUpdatedL
         .enablePendingPurchases(
             PendingPurchasesParams.newBuilder()
                 .enableOneTimeProducts()
-                .enableSubscriptionProducts()
                 .build()
         )
         .build()
