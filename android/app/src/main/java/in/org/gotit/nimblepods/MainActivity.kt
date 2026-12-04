@@ -44,15 +44,20 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.android.play.core.review.ReviewManagerFactory
+import com.google.firebase.auth.FirebaseAuth
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import `in`.org.gotit.nimblepods.data.AirPodsNotifications
 import `in`.org.gotit.nimblepods.data.ControlCommandRepository
+import `in`.org.gotit.nimblepods.auth.FirebaseAuthRepository
 import `in`.org.gotit.nimblepods.presentation.navigation.NavigationRoot
+import `in`.org.gotit.nimblepods.presentation.screens.auth.FirebaseLoginScreen
 import `in`.org.gotit.nimblepods.presentation.theme.NimblePodsTheme
 import `in`.org.gotit.nimblepods.presentation.viewmodel.AirPodsViewModel
 import `in`.org.gotit.nimblepods.services.AirPodsService
@@ -143,10 +148,34 @@ class MainActivity : ComponentActivity() {
 }
 
 @ExperimentalHazeMaterialsApi
+@Composable
+fun Main() {
+    val context = LocalContext.current
+    val auth = remember {
+        if (FirebaseAuthRepository.isConfigured(context)) runCatching { FirebaseAuthRepository.auth() }.getOrNull()
+        else null
+    }
+    var currentUser by remember(auth) { mutableStateOf(auth?.currentUser) }
+
+    DisposableEffect(auth) {
+        if (auth == null) {
+            onDispose { }
+        } else {
+            val listener = FirebaseAuth.AuthStateListener { currentUser = it.currentUser }
+            auth.addAuthStateListener(listener)
+            onDispose { auth.removeAuthStateListener(listener) }
+        }
+    }
+
+    if (auth == null || currentUser == null) FirebaseLoginScreen()
+    else AuthenticatedMain()
+}
+
+@ExperimentalHazeMaterialsApi
 @SuppressLint("MissingPermission", "InlinedApi", "UnspecifiedRegisterReceiverFlag")
 @OptIn(ExperimentalPermissionsApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun Main() {
+private fun AuthenticatedMain() {
     val context = LocalContext.current
     val sharedPreferences = context.getSharedPreferences("settings", MODE_PRIVATE)
 

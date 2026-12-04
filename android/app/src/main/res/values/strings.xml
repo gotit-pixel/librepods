@@ -1,4 +1,30 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="auth_title">Sign in to NimblePods</string>
+    <string name="auth_subtitle">Sign in or create an account to continue.</string>
+    <string name="auth_email">Email address</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_create_account">Create account</string>
+    <string name="auth_switch_to_sign_up">New here? Create an account</string>
+    <string name="auth_switch_to_sign_in">Already have an account? Sign in</string>
+    <string name="auth_google">Continue with Google</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_reset_sent">Password reset email sent.</string>
+    <string name="auth_firebase_setup">Firebase is not configured yet. Add the NimblePods Firebase project values to the local Gradle properties or CI secrets, then rebuild.</string>
+    <string name="auth_google_setup">Google sign-in is not configured yet. Add the Firebase Web client ID and rebuild.</string>
+    <string name="auth_signed_in_as">Signed in as %1$s</string>
+    <string name="auth_sign_out">Sign out</string>
+    <string name="auth_delete_account">Delete account</string>
+    <string name="auth_delete_account_title">Delete your NimblePods account?</string>
+    <string name="auth_delete_account_message">This permanently deletes your Firebase account. You can create a new account later if you return.</string>
+    <string name="auth_delete_account_recent_login">For security, sign out and sign in again, then retry deleting your account.</string>
+    <string name="auth_delete_account_error">The account could not be deleted. Check your connection and try again.</string>
+    <string name="auth_cancel">Cancel</string>
+    <string name="auth_ok">OK</string>
+    <string name="auth_invalid_email">Enter a valid email address.</string>
+    <string name="auth_short_password">Password must be at least 6 characters.</string>
+    <string name="auth_generic_error">Sign-in failed. Check your details and try again.</string>
+    <string name="auth_cancelled">Sign-in was cancelled.</string>
     <string name="app_name" translatable="false">NimblePods</string>
     <string name="app_description" translatable="false">Use compatible earbuds with Android. NimblePods is not affiliated with Apple Inc.</string>
     <string name="app_widget_description">See your AirPods battery status right from your home screen!</string>

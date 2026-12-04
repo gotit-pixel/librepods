@@ -63,9 +63,13 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: |
           missing=()
-          for name in RELEASE_KEYSTORE_B64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+          for name in RELEASE_KEYSTORE_B64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD FIREBASE_API_KEY FIREBASE_APP_ID FIREBASE_PROJECT_ID GOOGLE_WEB_CLIENT_ID; do
             if [[ -z "${!name}" ]]; then
               missing+=("$name")
             fi
@@ -105,12 +109,22 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: |
           {
             printf 'RELEASE_STORE_FILE=release.keystore\n'
             printf 'RELEASE_STORE_PASSWORD=%s\n' "$RELEASE_STORE_PASSWORD"
             printf 'RELEASE_KEY_ALIAS=%s\n' "$RELEASE_KEY_ALIAS"
             printf 'RELEASE_KEY_PASSWORD=%s\n' "$RELEASE_KEY_PASSWORD"
+            printf 'firebaseApiKey=%s\n' "$FIREBASE_API_KEY"
+            printf 'firebaseApplicationId=%s\n' "$FIREBASE_APP_ID"
+            printf 'firebaseProjectId=%s\n' "$FIREBASE_PROJECT_ID"
+            printf 'firebaseSenderId=%s\n' "$FIREBASE_SENDER_ID"
+            printf 'googleWebClientId=%s\n' "$GOOGLE_WEB_CLIENT_ID"
           } > android/local.properties
       - name: Build debug APK for PRs
         if: github.event_name == 'pull_request'

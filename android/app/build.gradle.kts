@@ -25,6 +25,21 @@ val releaseSigningAvailable = listOf(
     "RELEASE_KEY_PASSWORD"
 ).all { props[it]?.toString()?.isNotBlank() == true }
 
+fun firebaseConfigValue(property: String, environment: String): String =
+    (props[property]?.toString()?.takeIf(String::isNotBlank)
+        ?: providers.gradleProperty(property).orNull?.takeIf(String::isNotBlank)
+        ?: System.getenv(environment)?.takeIf(String::isNotBlank)
+        ?: "")
+
+fun buildConfigString(value: String): String =
+    "\"${value.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+
+val firebaseApiKey = firebaseConfigValue("firebaseApiKey", "FIREBASE_API_KEY")
+val firebaseApplicationId = firebaseConfigValue("firebaseApplicationId", "FIREBASE_APP_ID")
+val firebaseProjectId = firebaseConfigValue("firebaseProjectId", "FIREBASE_PROJECT_ID")
+val firebaseSenderId = firebaseConfigValue("firebaseSenderId", "FIREBASE_SENDER_ID")
+val googleWebClientId = firebaseConfigValue("googleWebClientId", "GOOGLE_WEB_CLIENT_ID")
+
 kotlin {
     compilerOptions {
         optIn.add(
@@ -53,6 +68,11 @@ android {
         minSdk = 33
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("String", "FIREBASE_API_KEY", buildConfigString(firebaseApiKey))
+        buildConfigField("String", "FIREBASE_APPLICATION_ID", buildConfigString(firebaseApplicationId))
+        buildConfigField("String", "FIREBASE_PROJECT_ID", buildConfigString(firebaseProjectId))
+        buildConfigField("String", "FIREBASE_SENDER_ID", buildConfigString(firebaseSenderId))
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", buildConfigString(googleWebClientId))
     }
     buildTypes {
         release {
@@ -109,6 +129,11 @@ android {
 }
 
 dependencies {
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.accompanist.permissions)
     implementation(libs.androidx.compose.ui.text.google.fonts)

@@ -60,6 +60,31 @@ jobs:
             ln -s android-37.0 "${platform_dir}/android-37"
           fi
 
+      - name: Validate Firebase Authentication configuration
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          missing=()
+          for name in FIREBASE_API_KEY FIREBASE_APP_ID FIREBASE_PROJECT_ID GOOGLE_WEB_CLIENT_ID; do
+            if [[ -z "${!name}" ]]; then missing+=("$name"); fi
+          done
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::Missing required Actions secrets: ${missing[*]}"
+            exit 1
+          fi
+          {
+            printf 'firebaseApiKey=%s\n' "$FIREBASE_API_KEY"
+            printf 'firebaseApplicationId=%s\n' "$FIREBASE_APP_ID"
+            printf 'firebaseProjectId=%s\n' "$FIREBASE_PROJECT_ID"
+            printf 'firebaseSenderId=%s\n' "${FIREBASE_SENDER_ID:-}"
+            printf 'googleWebClientId=%s\n' "$GOOGLE_WEB_CLIENT_ID"
+          } > android/local.properties
+        working-directory: .
+
       - name: Cache Gradle and Android build cache
         uses: actions/cache@v4
         with:
